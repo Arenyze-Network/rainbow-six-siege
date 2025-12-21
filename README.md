@@ -131,6 +131,42 @@ The `getIsBanned()` function accepts an object with the following parameters:
 ### Ban Status Response
 When using `getIsBanned()`, you'll receive data indicating the player's ban status.
 
+## Getting Player Last Online Status
+
+The `getLastOnline()` function allows you to check when a player was last online in Rainbow Six Siege.
+
+```javascript
+const r6Info = require('r6-data.js');
+
+async function main() {
+  try {
+    // Check when player was last online
+    const lastOnline = await r6Info.getLastOnline({
+      nameOnPlatform: 'PlayerName',
+      platformType: 'uplay'
+    });
+    
+    console.log('Last online status:', lastOnline);
+    return lastOnline;
+    
+  } catch (error) {
+    console.error('Error checking last online status:', error.message);
+  }
+}
+
+main();
+```
+
+### Parameters
+
+The `getLastOnline()` function accepts an object with the following parameters:
+
+- `nameOnPlatform`: (Required) The player's name on the platform
+- `platformType`: (Required) The platform type - "uplay", "psn", or "xbl"
+
+### Last Online Status Response
+When using `getLastOnline()`, you'll receive data indicating when the player was last online.
+
 ## Getting Player Statistics
 
 The `getPlayerStats()` function allows you to retrieve detailed gameplay statistics from the official Rainbow Six Siege API. This function is specifically designed for retrieving player performance data across different game modes.
@@ -582,14 +618,6 @@ async function main() {
     const filteredMapsByReleaseDate = await r6Info.getMaps({ releaseDate: '2015-12-01' });
     console.log('Maps filtered by release date:', filteredMapsByReleaseDate);
     
-    // Filter maps by playlists
-    const filteredMapsByPlaylists = await r6Info.getMaps({ playlists: 'ranked' });
-    console.log('Maps filtered by playlists:', filteredMapsByPlaylists);
-    
-    // Filter maps by rework status
-    const filteredMapsByRework = await r6Info.getMaps({ mapReworked: true });
-    console.log('Maps filtered by rework status:', filteredMapsByRework);
-    
   } catch (error) {
     console.error('Error while requesting maps:', error.message);
   }
@@ -602,8 +630,6 @@ Retrieving all maps by calling `getMaps()` without any parameters.
 Filtering maps by name using the `name` parameter.
 Filtering maps by location using the `location` parameter.
 Filtering maps by release date using the `releaseDate` parameter.
-Filtering maps by playlists using the `playlists` parameter.
-Filtering maps by rework status using the `mapReworked` parameter.
 You can use these filtering options individually or combine them to retrieve specific subsets of maps based on your requirements.
 
 ## Getting Operator Information
@@ -633,22 +659,6 @@ async function main() {
     const filteredOperatorsByRealName = await r6Info.getOperators({ realname: 'Eliza Cohen' });
     console.log('Operators filtered by real name:', filteredOperatorsByRealName);
     
-    // Filter operators by birthplace
-    const filteredOperatorsByBirthplace = await r6Info.getOperators({ birthplace: 'Jerusalem, Israel' });
-    console.log('Operators filtered by birthplace:', filteredOperatorsByBirthplace);
-    
-    // Filter operators by age
-    const filteredOperatorsByAge = await r6Info.getOperators({ age: 33 });
-    console.log('Operators filtered by age:', filteredOperatorsByAge);
-    
-    // Filter operators by date of birth
-    const filteredOperatorsByDateOfBirth = await r6Info.getOperators({ date_of_birth: '1984-12-24' });
-    console.log('Operators filtered by date of birth:', filteredOperatorsByDateOfBirth);
-    
-    // Filter operators by season introduced
-    const filteredOperatorsBySeasonIntroduced = await r6Info.getOperators({ season_introduced: 'Y1S1' });
-    console.log('Operators filtered by season introduced:', filteredOperatorsBySeasonIntroduced);
-    
     } catch (error) {
     console.error('Error while requesting operators:', error.message);
     }
@@ -661,10 +671,6 @@ main();
 2. Filtering operators by name using the `name` parameter.
 3. Filtering operators by safe name using the `safename` parameter.
 4. Filtering operators by real name using the `realname` parameter.
-5. Filtering operators by birthplace using the `birthplace` parameter.
-6. Filtering operators by age using the `age` parameter.
-7. Filtering operators by date of birth using the `date_of_birth` parameter.
-8. Filtering operators by season introduced using the `season_introduced` parameter.
 
 You can get the operator url icon via r6Info.getOperators(), is in the json response.
 
@@ -691,10 +697,6 @@ async function main() {
     const filteredSeasonsByMap = await r6Info.getSeasons({ map: 'Yacht' });
     console.log('Seasons filtered by map:', filteredSeasonsByMap);
 
-    // Filter seasons by operators
-    const filteredSeasonsByOperators = await r6Info.getSeasons({ operators: 'Buck, Frost' });
-    console.log('Seasons filtered by operators:', filteredSeasonsByOperators);
-
     // Filter seasons by weapons
     const filteredSeasonsByWeapons = await r6Info.getSeasons({ weapons: 'C8-SFW, Super 90' });
     console.log('Seasons filtered by weapons:', filteredSeasonsByWeapons);
@@ -710,7 +712,6 @@ main();
 Retrieving all seasons by calling `getSeasons()` without any parameters.
 - Filtering seasons by name using the `name` parameter.
 - Filtering seasons by map using the `map` parameter.
-- Filtering seasons by operators using the `operators` parameter.
 - Filtering seasons by weapons using the `weapons` parameter.
 
 ## Getting Attachment Information
@@ -732,10 +733,6 @@ async function main() {
     const filteredAttachmentsByName = await r6Info.getAttachment({ name: 'Red Dot Sight' });
     console.log('Attachments filtered by name:', filteredAttachmentsByName);
     
-    // Filter attachments by style
-    const filteredAttachmentsByStyle = await r6Info.getAttachment({ style: 'colour' });
-    console.log('Attachments filtered by style:', filteredAttachmentsByStyle);
-    
     // Filter attachments by rarity
     const filteredAttachmentsByRarity = await r6Info.getAttachment({ rarity: 'common' });
     console.log('Attachments filtered by rarity:', filteredAttachmentsByRarity);
@@ -754,7 +751,6 @@ main();
 
 Retrieving all attachments by calling `getAttachment()` without any parameters.
 - Filtering attachments by name using the `name` parameter.
-- Filtering attachments by style using the `style` parameter.
 - Filtering attachments by rarity using the `rarity` parameter.
 - Filtering attachments by availability using the `availability` parameter.
 

@@ -14,7 +14,8 @@ import {
   GetWeaponsParams,
   GetUniversalSkinsParams,
   GetRanksParams,
-  DiscordWebhookOptions
+  DiscordWebhookOptions,
+  GetLastOnlineParams
 } from './params-interfaces';
 
 import {
@@ -25,6 +26,7 @@ import {
 
 export function getAccountInfo(params: AccountInfoParams): Promise<any>;
 export function getIsBanned(params: GetIsBannedParams): Promise<any>;
+export function getLastOnline(params: GetLastOnlineParams): Promise<any>;
 export function getPlayerStats(params: PlayerStatsParams): Promise<any>;
 export function getSeasonalStats(params: SeasonalStatsParams): Promise<any>;
 export function getServiceStatus(): Promise<any>;

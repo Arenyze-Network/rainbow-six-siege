@@ -15,6 +15,7 @@ const getGameStats = require('./methods/getGameStats');
 const getSeasonalStats = require('./methods/getSeasonalStats');
 const getPlayerComparisons = require('./methods/getPlayerComparisons');
 const getIsBanned = require('./methods/getIsBanned');
+const getLastOnline = require('./methods/getLastOnline');
 
 // Export individual functions for named imports
 module.exports = {
@@ -35,6 +36,7 @@ module.exports = {
   getSeasonalStats,
   getPlayerComparisons,
   getIsBanned,
+  getLastOnline,
 };
 
 // Export individual functions as named exports for ES6 compatibility
@@ -55,3 +57,4 @@ module.exports.getGameStats = getGameStats;
 module.exports.getSeasonalStats = getSeasonalStats;
 module.exports.getPlayerComparisons = getPlayerComparisons;
 module.exports.getIsBanned = getIsBanned;
+module.exports.getLastOnline = getLastOnline;

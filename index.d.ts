@@ -7,6 +7,7 @@ export * from './types';
 import {
   getAccountInfo,
   getIsBanned,
+  getLastOnline,
   getPlayerStats,
   getSeasonalStats,
   getServiceStatus,
@@ -27,6 +28,7 @@ import {
 declare const r6Data: {
   getAccountInfo: typeof getAccountInfo;
   getIsBanned: typeof getIsBanned;
+  getLastOnline: typeof getLastOnline;
   getPlayerStats: typeof getPlayerStats;
   getSeasonalStats: typeof getSeasonalStats;
   getServiceStatus: typeof getServiceStatus;
