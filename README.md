@@ -448,6 +448,19 @@ const uploaded: UploadReplaysResult = await r6.matchReplay.uploadReplays(files);
 const match: MatchReplayResult = await r6.matchReplay.getMatch(uploaded.matchID);
 ```
 
+## In the browser
+
+A secret key must stay on your server. In code that runs in a browser or an app, use a **publishable key** (`az_pub_…`), created in the [Workbench](https://workbench.arenyze.com) → API keys. It works only from the sites you list, only on read-only endpoints, with a per-visitor limit, so it can stay in your page.
+
+```js
+import { R6Client } from '@arenyze/rainbow-six-siege';
+
+const r6 = new R6Client({ apiKey: 'az_pub_...' });
+const operators = await r6.game.getOperators();
+```
+
+The client warns in the console when it finds a secret key in a browser. See [publishable keys](https://docs.arenyze.com/authentication#publishable).
+
 ## Error Handling
 
 The package functions throw an exception if an error occurs during API requests. Make sure to handle errors appropriately using try-catch blocks.

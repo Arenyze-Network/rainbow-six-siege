@@ -1,6 +1,6 @@
 {
   "name": "@arenyze/rainbow-six-siege",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "R6 Siege (Rainbow Six Siege) API sdk for player stats, operators, maps, ranks, seasons, charms, skins, game datas and ban status. Last Updated Y11S3",
   "main": "src/index.js",
   "type": "commonjs",

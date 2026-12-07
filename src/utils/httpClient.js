@@ -40,6 +40,16 @@ function joinUrl(baseURL, path) {
   return `${base}/${p}`;
 }
 
+// Browser code must use a publishable key (az_pub_…): a secret key in a page can be copied by anyone.
+const IN_BROWSER = typeof (/** @type {any} */ (globalThis)).window !== 'undefined' && typeof (/** @type {any} */ (globalThis)).document !== 'undefined';
+let warnedSecretInBrowser = false;
+/** @param {string} apiKey */
+function warnSecretInBrowser(apiKey) {
+  if (!IN_BROWSER || warnedSecretInBrowser || String(apiKey || '').startsWith('az_pub_')) return;
+  warnedSecretInBrowser = true;
+  console.warn('[arenyze] A secret API key is used in a browser: anyone can copy it from the page. Use a publishable key (az_pub_...) in client code: https://docs.arenyze.com/authentication#publishable');
+}
+
 /**
  * @param {string} apiKey
  * @param {string} [baseUrl]
@@ -53,6 +63,7 @@ function joinUrl(baseURL, path) {
  * }}
  */
 function createHttpClient(apiKey, baseUrl, siteBaseUrl) {
+  warnSecretInBrowser(apiKey);
   const BASE_URL = String(baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
   const SITE_BASE_URL = String(siteBaseUrl || DEFAULT_SITE_BASE_URL).replace(/\/+$/, '');
 
@@ -60,7 +71,8 @@ function createHttpClient(apiKey, baseUrl, siteBaseUrl) {
   const baseHeaders = {
     Accept: 'application/json',
     'Cache-Control': 'no-cache',
-    'User-Agent': `arenyze-rainbow-six-siege/${pkg.version}`,
+    // Browsers send their own User-Agent.
+    ...(IN_BROWSER ? {} : { 'User-Agent': `arenyze-rainbow-six-siege/${pkg.version}` }),
   };
 
   /**
